@@ -12,12 +12,12 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "TikTok", targets: ["TikTok"]),
-        .library(name: "TikTok HTTP Client", targets: ["TikTok HTTP Client"]),
-        .library(name: "TikTok Test Support", targets: ["TikTok Test Support"]),
+        .library(name: "Tik Tok", targets: ["Tik Tok"]),
+        .library(name: "Tik Tok HTTP Client", targets: ["Tik Tok HTTP Client"]),
+        .library(name: "Tik Tok Test Support", targets: ["Tik Tok Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "TikTok HTTP Client: the origin and the access token over http-client")
+        .trait(name: "HTTPClient", description: "Tik Tok HTTP Client: the origin and the access token over http-client")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -39,7 +39,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "TikTok",
+            name: "Tik Tok",
             dependencies: [
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
@@ -63,9 +63,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "TikTok HTTP Client",
+            name: "Tik Tok HTTP Client",
             dependencies: [
-                .target(name: "TikTok"),
+                .target(name: "Tik Tok"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
@@ -74,18 +74,18 @@ let package = Package(
             ]
         ),
         .target(
-            name: "TikTok Test Support",
+            name: "Tik Tok Test Support",
             dependencies: [
-                .target(name: "TikTok"),
+                .target(name: "Tik Tok"),
                 .product(name: "Interface Test Support", package: "interface"),
             ]
         ),
         .testTarget(
-            name: "TikTok Tests",
+            name: "Tik Tok Tests",
             dependencies: [
-                .target(name: "TikTok"),
-                .target(name: "TikTok HTTP Client"),
-                .target(name: "TikTok Test Support"),
+                .target(name: "Tik Tok"),
+                .target(name: "Tik Tok HTTP Client"),
+                .target(name: "Tik Tok Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "HTTP", package: "http"),
