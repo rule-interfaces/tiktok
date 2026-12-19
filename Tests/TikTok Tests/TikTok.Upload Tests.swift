@@ -4,6 +4,7 @@ import HTTP_Client
 import HTTP_Client_Interface
 import HTTP_Router
 import HTTP_Router_Interface
+import IANA_Media_Types
 import IETF_RFC_3986
 import IETF_RFC_9110
 import Synchronization
@@ -26,7 +27,7 @@ extension TikTok.Upload.Test.Unit {
 
     @Test
     func `a part is put at the address TikTok gave, with its range and type and no token`() throws {
-        let call = TikTok.Upload.Call.send(bytes("abc"), range: .init(0..<3, of: 3), type: .init("video", "mp4"), to: Self.address)
+        let call = TikTok.Upload.Call.send(bytes("abc"), range: .init(0..<3, of: 3), type: .mp4, to: Self.address)
         let request = try TikTok.Upload.router.request(for: call)
 
         #expect(request.method == .put)
@@ -71,7 +72,7 @@ extension TikTok.Upload.Test.Unit {
             }
             let upload = TikTok.Upload(over: network)
             let address = TikTok.Upload.Test.Unit.address
-            let mp4 = IETF.RFC.`9110`.MediaType("video", "mp4")
+            let mp4 = IETF.RFC.`9110`.MediaType.mp4
 
             #expect(try await upload.send(bytes("ab"), range: .init(0..<2, of: 3), type: mp4, to: address) == .partial)
             #expect(try await upload.send(bytes("c"), range: .init(2..<3, of: 3), type: mp4, to: address) == .complete)
