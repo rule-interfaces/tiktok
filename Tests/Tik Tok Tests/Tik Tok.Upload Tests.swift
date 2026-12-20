@@ -62,7 +62,7 @@
 
     #if HTTPClient
         extension `Tik Tok`.Upload.Test.Integration {
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `the upload over a client without a token reads 206, 201 and a refusal`() async throws {
                 let statuses = Mutex<[IETF.RFC.`9110`.Status]>([.partialContent, .created, .forbidden])
                 let asked = Mutex<[HTTP.Router.Request]>([])
