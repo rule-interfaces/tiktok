@@ -22,6 +22,7 @@
     extension `Tik Tok`.OAuth.Test.Integration {
         @Test(.timeLimit(.minutes(1)))
         func `the root built per account sends each call to TikTok's origin with the access token`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
             let app = TikTok.App(key: "app", secret: "invented")
             let fake = TikTok.API.served(.holding(.invented, app: app))
@@ -39,6 +40,7 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `the token calls go over a client without a token`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
             let app = TikTok.App(key: "app", secret: "invented")
             let fake = TikTok.API.served(.holding(.invented, app: app))

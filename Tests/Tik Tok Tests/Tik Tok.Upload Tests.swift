@@ -64,7 +64,9 @@
         extension `Tik Tok`.Upload.Test.Integration {
             @Test(.timeLimit(.minutes(1)))
             func `the upload over a client without a token reads 206, 201 and a refusal`() async throws {
+                // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
                 let statuses = Mutex<[IETF.RFC.`9110`.Status]>([.partialContent, .created, .forbidden])
+                // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
                 let asked = Mutex<[HTTP.Router.Request]>([])
                 let network = HTTP.Client.answered { request in
                     asked.withLock { $0.append(request) }
