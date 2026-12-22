@@ -4,7 +4,7 @@ public import Form_Macros
 
 extension `Tik Tok`.OAuth {
     @Form
-    @frozen public struct Consent: Form.Coded, Hashable, Sendable {
+    @frozen public struct Consent: Form.Coded, Hashable {
         @Named("client_key")
         public var key: String
         @Named("response_type")

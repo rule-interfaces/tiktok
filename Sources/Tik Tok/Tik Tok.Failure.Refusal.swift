@@ -6,7 +6,7 @@ public import IETF_RFC_9110
 import JSON
 
 extension `Tik Tok`.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
@@ -60,3 +60,6 @@ extension `Tik Tok`.Failure.Refusal {
         return nil
     }
 }
+
+extension `Tik Tok`.Failure.Refusal: Swift.Equatable {}
+extension `Tik Tok`.Failure.Refusal: Swift.Hashable {}

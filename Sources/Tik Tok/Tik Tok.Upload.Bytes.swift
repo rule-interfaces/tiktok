@@ -1,7 +1,7 @@
 public import Coder
 
 extension `Tik Tok`.Upload {
-    @frozen public struct Bytes: Sendable, Hashable {
+    @frozen public struct Bytes: Hashable {
         public init() {}
     }
 }

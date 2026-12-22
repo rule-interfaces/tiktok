@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension `Tik Tok` {
     @Coded(nulls: .omitted)
-    @frozen public struct Error: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Error: JSON.Coded, Hashable {
         @Absent("")
         public var code: String
         @Absent("")

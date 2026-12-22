@@ -7,7 +7,7 @@ public import JSON_Macros
 extension `Tik Tok`.OAuth {
     @Form
     @Coded(nulls: .omitted)
-    @frozen public struct Grant: Form.Coded, JSON.Coded, Hashable, Sendable {
+    @frozen public struct Grant: Form.Coded, JSON.Coded, Hashable {
         @Named("client_key")
         public var key: String
         @Named("client_secret")

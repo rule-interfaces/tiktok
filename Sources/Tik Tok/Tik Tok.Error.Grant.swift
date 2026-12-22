@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension `Tik Tok`.Error {
     @Coded(nulls: .omitted)
-    @frozen public struct Grant: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Grant: JSON.Coded, Hashable {
         public var error: String
         @Named("error_description")
         @Absent("")

@@ -2,7 +2,7 @@ public import Form
 public import JSON
 
 extension `Tik Tok`.OAuth.Grant {
-    @frozen public enum Kind: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Kind: String, Hashable, CaseIterable {
         case code = "authorization_code"
         case refresh = "refresh_token"
     }

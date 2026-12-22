@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension `Tik Tok`.Error {
     @Coded(nulls: .omitted)
-    @frozen public struct Envelope: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Envelope: JSON.Coded, Hashable {
         public var error: TikTok.Error
 
         public init(error: TikTok.Error) {

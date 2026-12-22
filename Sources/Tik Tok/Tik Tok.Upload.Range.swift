@@ -1,5 +1,5 @@
 extension `Tik Tok`.Upload {
-    @frozen public struct Range: Hashable, Sendable {
+    @frozen public struct Range: Hashable {
         public var bytes: Swift.Range<Int>
         public var size: Cardinal
 

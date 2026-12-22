@@ -4,7 +4,7 @@ public import HTTP_Router_Reply
 public import IETF_RFC_9110
 
 extension `Tik Tok`.Upload {
-    @frozen public enum Receipt: Hashable, Sendable, CaseIterable {
+    @frozen public enum Receipt: Hashable, CaseIterable {
         case partial
         case complete
     }
