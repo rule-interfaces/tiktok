@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension `Tik Tok`.Post {
     @Coded
-    @frozen public struct Upload: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Upload: JSON.Coded, Hashable {
         @Named("publish_id")
         public var id: TikTok.Post.ID
         @Named("upload_url")

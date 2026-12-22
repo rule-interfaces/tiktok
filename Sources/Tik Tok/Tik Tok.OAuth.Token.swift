@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension `Tik Tok`.OAuth {
     @Coded(nulls: .omitted)
-    @frozen public struct Token: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Token: JSON.Coded, Hashable {
         @Named("access_token")
         public var access: String
         @Named("refresh_token")

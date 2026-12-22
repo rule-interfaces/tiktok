@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension `Tik Tok`.Post.Video {
     @Coded
-    @frozen public struct Info: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Info: JSON.Coded, Hashable {
         public var title: String
         @Named("privacy_level")
         public var privacy: TikTok.Post.Privacy

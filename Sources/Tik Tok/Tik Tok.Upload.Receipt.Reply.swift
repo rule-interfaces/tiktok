@@ -4,7 +4,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension `Tik Tok`.Upload.Receipt {
-    @frozen public struct Reply: Sendable {
+    @frozen public struct Reply {
         public init() {}
     }
 }
@@ -33,3 +33,6 @@ extension `Tik Tok`.Upload.Receipt.Reply: Coding {
         buffer.content = nil
     }
 }
+
+extension `Tik Tok`.Upload.Receipt.Reply: Swift.Equatable {}
+extension `Tik Tok`.Upload.Receipt.Reply: Swift.Hashable {}

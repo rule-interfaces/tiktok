@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension `Tik Tok`.Post {
     @Coded(nulls: .omitted)
-    @frozen public struct Status: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Status: JSON.Coded, Hashable {
         public var status: State
         @Named("fail_reason")
         public var reason: String?

@@ -1,7 +1,7 @@
 public import JSON
 
 extension `Tik Tok`.Post.Status {
-    @frozen public struct State: RawRepresentable, Hashable, Sendable {
+    @frozen public struct State: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -20,14 +20,6 @@ extension `Tik Tok`.Post.Status.State {
     public static var complete: Self { Self(rawValue: "PUBLISH_COMPLETE") }
 
     public static var failed: Self { Self(rawValue: "FAILED") }
-}
-
-extension `Tik Tok`.Post.Status.State: LosslessStringConvertible {
-    public init(_ description: String) {
-        self.init(rawValue: description)
-    }
-
-    public var description: String { rawValue }
 }
 
 extension `Tik Tok`.Post.Status.State: JSON.Coded {}

@@ -41,6 +41,15 @@
         }
 
         @Test
+        func `a receipt is written as its status with no body`() throws {
+            var response = HTTP.Router.Response(status: .ok, headers: .init([]), content: [])
+            try TikTok.Upload.Receipt.reply.serialize(.partial, into: &response)
+
+            #expect(response.status == .partialContent)
+            #expect(response.content == nil)
+        }
+
+        @Test
         func `a video under 5 MB goes whole, and the last part of a larger one takes what is left`() {
             let mb = 1_048_576
             func bytes(_ count: Int) -> Cardinal { Cardinal(UInt(count)) }

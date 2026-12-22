@@ -176,6 +176,67 @@ extension `Tik Tok`.API.Test.Integration {
         }
         let creator = try await answering.post.publish.creator()
         #expect(creator.username == "lantern" && creator.uncommented && creator.privacy.isEmpty)
+        #expect(creator.address.value == "https://www.tiktok.com/@lantern")
         #expect(creator.address(of: 73).value == "https://www.tiktok.com/@lantern/video/73")
+    }
+}
+
+extension `Tik Tok`.API.Test.Unit {
+    @Test(.timeLimit(.minutes(1)))
+    func `a call that does not arrive is unreachable and an answer that does not read is unreadable`() async {
+        struct Down: Swift.Error {}
+        let down = TikTok.API(sending: { _ in throw Down() })
+        let garbled = TikTok.API(sending: { _ in
+            HTTP.Router.Response(status: .ok, headers: .init([]), content: bytes("not JSON"))
+        })
+
+        await #expect(throws: TikTok.Failure.unreachable) { try await down.post.publish.creator() }
+        await #expect(throws: TikTok.Failure.unreadable) { try await garbled.post.publish.creator() }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `an error status with no error in its body is a refusal with an empty code`() async {
+        let tiktok = TikTok.API(sending: { _ in
+            HTTP.Router.Response(status: .forbidden, headers: .init([]), content: nil)
+        })
+
+        await #expect(throws: TikTok.Failure.refused(TikTok.Error(code: "", message: "", log: nil), .forbidden)) {
+            try await tiktok.post.publish.creator()
+        }
+    }
+
+    @Test(
+        .timeLimit(.minutes(1)),
+        arguments: [
+            ("PROCESSING_UPLOAD", TikTok.Post.Status.State.uploading), ("PROCESSING_DOWNLOAD", .downloading),
+            ("SEND_TO_USER_INBOX", .sent), ("FAILED", .failed),
+        ]
+    )
+    func `a publish state reads from TikTok's word`(_ word: String, _ state: TikTok.Post.Status.State) async throws {
+        let tiktok = TikTok.API(sending: { _ in
+            HTTP.Router.Response(
+                status: .ok,
+                headers: .init([]),
+                content: bytes(#"{"data":{"status":"\#(word)"},"error":{"code":"ok","message":"","log_id":"5"}}"#)
+            )
+        })
+
+        #expect(try await tiktok.post.publish.status("v_pub_1").status == state)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a creator's follower privacy reads from TikTok's word`() async throws {
+        let tiktok = TikTok.API(sending: { _ in
+            HTTP.Router.Response(
+                status: .ok,
+                headers: .init([]),
+                content: bytes(
+                    #"{"data":{"creator_username":"lantern","privacy_level_options":["FOLLOWER_OF_CREATOR"]},"#
+                        + #""error":{"code":"ok","message":"","log_id":"6"}}"#
+                )
+            )
+        })
+
+        #expect(try await tiktok.post.publish.creator().privacy == [.followers])
     }
 }
