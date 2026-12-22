@@ -14,7 +14,13 @@
 
         @Test func `the client with a token holds its five allocations`() {
             let base = HTTP.Client(send: { _ in fatalError("no request is sent") })
-            Self.record("`Tik Tok`.client(token:over:)", expected: 5) { Benchmark.consume(try? `Tik Tok`.client(token: "token", over: base)) }
+            Self.record("`Tik Tok`.client(token:over:)", expected: 5) {
+                do {
+                    Benchmark.consume(try `Tik Tok`.client(token: "token", over: base))
+                } catch {
+                    Issue.record("the counted call threw")
+                }
+            }
         }
     }
 #endif
