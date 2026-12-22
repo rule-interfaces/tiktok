@@ -1,21 +1,115 @@
 # tiktok
 
-Use this package when a program posts a video on a creator's TikTok account through TikTok's API v2 (Login Kit and the Content Posting API), and you want each call as one typed value. `TikTok.API` is the root of the interfaces: `oauth` is the contract `TikTok.OAuth.API` with `token`, and `post` is `TikTok.Post.API`, whose `publish` is the contract `TikTok.Post.Publish` with `creator`, `start` and `status`. A call anywhere in TikTok is one value, such as `.post(.publish(.status("v_pub_1")))`, and `TikTok.API.router` prints it as a request and reads the request back. The root is built per account: `TikTok.API(over: try TikTok.client(token: access, over: transport))` from the product `Tik Tok HTTP Client` with the trait `HTTPClient`. Before there is a token, `TikTok.OAuth.API(over: TikTok.client(over: transport))` exchanges a code or a refresh token. `TikTok.Upload` puts the parts of a video at the address TikTok returned: it is no child of the root, and it is built over a client without the origin and without a token, `TikTok.Upload(over: transport)`. Values have no `.API` level in their type paths: `TikTok.OAuth.Token`, `TikTok.Post.Creator`, `TikTok.Post.Video`, `TikTok.Post.Status`, `TikTok.Failure`. `Tik Tok Test Support` holds invented values, implementations that answer in memory, the served fake and the laws as functions.
+TikTok's API v2 as one typed interface: each call is one value, printed as a request and read back.
 
-## What is written, and what follows
+Class: composition.
 
-- Per operation, the requirement in the `@Interface` protocol and one typed route, `static var route: HTTP.Route<Input>`, as an extension of the operation's symbol (`TikTok.Post.Publish.Status`): a method, fixed segments, and one part per parameter in the order of the parameters.
-- Per type, its coders by the macros `@Coded` of json and `@Form` of form, with TikTok's names as `@Named` keys. An identifier is a `RawRepresentable` string.
-- Once for the vendor, `TikTok.Failure` as an `HTTP.Failure`, the reply `TikTok.data(_:)` that reads the `data` member of an answer of the API, and `TikTok.client(over:)` and `TikTok.client(token:over:)`: the origin and the bearer token.
-- Every other thing follows: the router of every call (`extension TikTok.API: HTTP.Interface {}`), the client from a send function or a transport, `HTTP.answer(request, with: implementation)` for a server or a fake, and the test doubles of interface.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-interfaces/tiktok", branch: "main")`
+- `.product(name: "Tik Tok", package: "tiktok")`
+- `.product(name: "Tik Tok HTTP Client", package: "tiktok")`
+- `.product(name: "Tik Tok Test Support", package: "tiktok")`
+
+## Products
+
+- `Tik Tok` (library)
+- `Tik Tok HTTP Client` (library)
+- `Tik Tok Test Support` (library)
+
+## Traits
+
+- `HTTPClient`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Tik_Tok
+
+- `Tik Tok` (enum)
+- `Tik Tok.API` (struct)
+- `Tik Tok.API.Interface` (protocol)
+- `Tik Tok.App` (struct)
+- `Tik Tok.Data` (typealias)
+- `Tik Tok.Error` (struct)
+- `Tik Tok.Error.Envelope` (struct)
+- `Tik Tok.Error.Grant` (struct)
+- `Tik Tok.Failure` (enum)
+- `Tik Tok.Failure.Refusal` (struct)
+- `Tik Tok.Failure.Refusal.Body` (typealias)
+- `Tik Tok.Failure.Refusal.Buffer` (typealias)
+- `Tik Tok.Failure.Refusal.Failure` (typealias)
+- `Tik Tok.Failure.Refusal.Input` (typealias)
+- `Tik Tok.Failure.Refusal.Output` (typealias)
+- `Tik Tok.OAuth` (enum)
+- `Tik Tok.OAuth.API` (struct)
+- `Tik Tok.OAuth.API.Interface` (protocol)
+- `Tik Tok.OAuth.Consent` (struct)
+- `Tik Tok.OAuth.Grant` (struct)
+- `Tik Tok.OAuth.Grant.Kind` (enum)
+- `Tik Tok.OAuth.Token` (struct)
+- `Tik Tok.Post` (enum)
+- `Tik Tok.Post.API` (struct)
+- `Tik Tok.Post.API.Interface` (protocol)
+- `Tik Tok.Post.Creator` (struct)
+- `Tik Tok.Post.ID` (struct)
+- `Tik Tok.Post.Privacy` (struct)
+- `Tik Tok.Post.Publish` (struct)
+- `Tik Tok.Post.Publish.Interface` (protocol)
+- `Tik Tok.Post.Status` (struct)
+- `Tik Tok.Post.Status.State` (struct)
+- `Tik Tok.Post.Upload` (struct)
+- `Tik Tok.Post.Video` (struct)
+- `Tik Tok.Post.Video.Info` (struct)
+- `Tik Tok.Post.Video.Source` (struct)
+- `Tik Tok.Upload` (struct)
+- `Tik Tok.Upload.Bytes` (struct)
+- `Tik Tok.Upload.Bytes.Body` (typealias)
+- `Tik Tok.Upload.Bytes.Buffer` (typealias)
+- `Tik Tok.Upload.Bytes.Failure` (typealias)
+- `Tik Tok.Upload.Bytes.Input` (typealias)
+- `Tik Tok.Upload.Bytes.Output` (typealias)
+- `Tik Tok.Upload.Interface` (protocol)
+- `Tik Tok.Upload.Range` (struct)
+- `Tik Tok.Upload.Receipt` (enum)
+- `Tik Tok.Upload.Receipt.Reply` (struct)
+- `Tik Tok.Upload.Receipt.Reply.Body` (typealias)
+- `Tik Tok.Upload.Receipt.Reply.Buffer` (typealias)
+- `Tik Tok.Upload.Receipt.Reply.Failure` (typealias)
+- `Tik Tok.Upload.Receipt.Reply.Input` (typealias)
+- `Tik Tok.Upload.Receipt.Reply.Output` (typealias)
+- `TikTok` (typealias)
+
+### Tik_Tok_Test_Support
+
+- `Tik Tok.API.Laws` (enum)
+
+## Operations
+
+### `Tik Tok.OAuth.API`
+
+- `token(_:)`: `POST /`
+
+### `Tik Tok.Post.Publish`
+
+- `creator()`: `POST /`
+- `start(_:)`: `POST /`
+- `status(_:)`: `POST /`
+
+### `Tik Tok.Upload`
+
+- `send(_:range:type:to:)`: `PUT {address}`
 
 ## Laws
 
-- `TikTok.API.router` prints `.oauth(.token(.refresh("r1", app: app)))` as `POST /v2/oauth/token/` with an `application/x-www-form-urlencoded` body of `client_key`, `client_secret`, `grant_type` and `refresh_token`; `.code(_:redirect:app:)` sends `code` and `redirect_uri` in place of the refresh token. It prints `creator()` as `POST /v2/post/publish/creator_info/query/` with no body, `start(_:)` as `POST /v2/post/publish/video/init/` with `post_info` and `source_info` as JSON, and `status(_:)` as `POST /v2/post/publish/status/fetch/` with `{"publish_id": …}`. It reads each such request back as the same call. Each route has a test of its printed request.
-- An answer with a status from 400 to 599 is `TikTok.Failure.refused` with TikTok's error and the status, and with an empty error when its body holds none. An answer from 200 to 299 is refused too when its `error.code` is not `ok`, or when it is the token endpoint's OAuth error (`error` and `error_description`), which becomes the error's code and message. Any other answer is the operation's output: the `data` member for the calls of `TikTok.Post.Publish`, the whole body for the token. An answer that cannot be read is `unreadable`, and a send that throws is `unreachable`. Only a refusal can be written by an answer, as `{"error": {"code", "message", "log_id"}}`.
-- TikTok gives a new refresh token with every refresh, and the one it replaces is spent.
-- `TikTok.Upload` prints `send(_:range:type:to:)` as a `PUT` to the address, with the part as the body, its `Content-Range` (`bytes 0-2/3`) and its `Content-Type`. The answer 206 is `partial`, and 201 is `complete`, after which TikTok begins the post. `TikTok.Upload.parts(of:size:)` gives the ranges the bytes go up in: a video under 5 MB goes whole, a part is held between 5 MB and 64 MB, and the last part takes the bytes left over. `TikTok.Post.Video.Source.file(size:part:)` tells TikTok the same count.
-- `TikTok.client(token:over:)` resolves each target against `https://open.tiktokapis.com` and sets `Authorization: Bearer` and the token. It throws when the token cannot be a field value. `TikTok.client(over:)` sets the origin only.
-- `TikTok.OAuth.Consent(app:scopes:redirect:state:).address()` is the address where a creator gives consent: `https://www.tiktok.com/v2/auth/authorize/` with the app's key, `response_type=code`, the scopes joined by commas, the redirect and the state, and no PKCE, as for a web app.
-- `TikTok.Post.Status.posts` holds the ids of the posts only once a post is public and has passed moderation. A client that TikTok has not audited may post only on a private account, and only with `TikTok.Post.Privacy.creator` (`SELF_ONLY`).
-- In `Tik Tok Test Support`, `TikTok.API.served(_:)` is a function from a request to a response that answers with an implementation, `TikTok.API.holding(_:app:)` answers in memory, and `TikTok.API.Laws.reads(_:)` and `TikTok.API.Laws.answers(_:_:at:as:)` call http-router's laws `HTTP.Law.reads` and `HTTP.Law.answers` with TikTok's root.
+- `` `Tik Tok`.API.Laws.answers(_:_:at:as:) ``
+- `` `Tik Tok`.API.Laws.reads(_:) ``
