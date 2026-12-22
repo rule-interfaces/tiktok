@@ -29,8 +29,8 @@ extension `Tik Tok`.Upload {
     }
 
     static func count(of part: Cardinal, size: Cardinal) -> Cardinal {
-        let chunk = Int(bitPattern: chunk(part, size: size))
-        return Cardinal(UInt(max(Int(bitPattern: size) / max(chunk, 1), 1)))
+        let chunk = UInt(chunk(part, size: size))
+        return Cardinal(max(UInt(size) / max(chunk, 1), 1))
     }
 
     public static func parts(of part: Cardinal, size: Cardinal) -> [Swift.Range<Int>] {
