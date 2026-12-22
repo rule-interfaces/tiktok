@@ -28,7 +28,7 @@ extension `Tik Tok`.Post.Video.Source {
             source: "FILE_UPLOAD",
             size: size,
             chunk: TikTok.Upload.chunk(part, size: size),
-            count: Cardinal(UInt(TikTok.Upload.parts(of: part, size: size).count))
+            count: TikTok.Upload.count(of: part, size: size)
         )
     }
 }

@@ -28,10 +28,15 @@ extension `Tik Tok`.Upload {
         size < minimum ? size : min(max(part, minimum), maximum, size)
     }
 
+    static func count(of part: Cardinal, size: Cardinal) -> Cardinal {
+        let chunk = Int(bitPattern: chunk(part, size: size))
+        return Cardinal(UInt(max(Int(bitPattern: size) / max(chunk, 1), 1)))
+    }
+
     public static func parts(of part: Cardinal, size: Cardinal) -> [Swift.Range<Int>] {
         let chunk = Int(bitPattern: chunk(part, size: size))
+        let count = Int(bitPattern: self.count(of: part, size: size))
         let size = Int(bitPattern: size)
-        let count = max(size / max(chunk, 1), 1)
         return (0..<count).map { index in index * chunk..<(index == count - 1 ? size : (index + 1) * chunk) }
     }
 }

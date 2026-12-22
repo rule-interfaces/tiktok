@@ -6,7 +6,7 @@
     public import Tik_Tok
 
     extension `Tik Tok` {
-        public static var origin: IETF.RFC.`3986`.URI { IETF.RFC.`3986`.URI(unchecked: "https://open.tiktokapis.com") }
+        public static let origin = IETF.RFC.`3986`.URI(unchecked: "https://open.tiktokapis.com")
 
         public static func client(over client: HTTP.Client) -> HTTP.Client {
             client.origin(origin)
