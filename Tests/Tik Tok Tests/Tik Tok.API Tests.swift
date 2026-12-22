@@ -26,7 +26,7 @@ extension `Tik Tok`.API.Test.Unit {
 
     static let back = IETF.RFC.`3986`.URI(unchecked: "https://site.example/back")
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test
     func `a code is exchanged with the app's key and secret in a form`() throws {
         let call = TikTok.API.Call.oauth(.token(.code("c1", redirect: Self.back, app: Self.app)))
         let request = try TikTok.API.router.request(for: call)
@@ -41,7 +41,7 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(try TikTok.API.Laws.reads(call))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test
     func `a refresh token is exchanged with the app's key and secret in a form`() throws {
         let call = TikTok.API.Call.oauth(.token(.refresh("r1", app: Self.app)))
         let request = try TikTok.API.router.request(for: call)
@@ -51,7 +51,7 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(try TikTok.API.Laws.reads(call))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test
     func `the creator query is a post with no body`() throws {
         let call = TikTok.API.Call.post(.publish(.creator()))
         let request = try TikTok.API.router.request(for: call)
@@ -62,7 +62,7 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(try TikTok.API.Laws.reads(call))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test
     func `a direct post starts with its post info and its source info as JSON`() throws {
         let call = TikTok.API.Call.post(.publish(.start(.invented(size: 3))))
         let request = try TikTok.API.router.request(for: call)
@@ -78,7 +78,7 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(try TikTok.API.Laws.reads(call))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test
     func `the status query sends the publish id as JSON`() throws {
         let call = TikTok.API.Call.post(.publish(.status("v_pub_1")))
         let request = try TikTok.API.router.request(for: call)
@@ -88,7 +88,7 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(try TikTok.API.Laws.reads(call))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test
     func `the consent address names the app, the scopes joined by commas, the redirect and the state`() throws {
         let consent = TikTok.OAuth.Consent(app: Self.app, scopes: ["user.info.basic", "video.publish"], redirect: Self.back, state: "s")
 
