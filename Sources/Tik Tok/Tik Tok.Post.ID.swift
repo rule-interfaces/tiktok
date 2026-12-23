@@ -16,4 +16,12 @@ extension `Tik Tok`.Post.ID: ExpressibleByStringLiteral {
     }
 }
 
+extension `Tik Tok`.Post.ID: LosslessStringConvertible {
+    public init(_ description: String) {
+        self.init(rawValue: description)
+    }
+
+    public var description: String { rawValue }
+}
+
 extension `Tik Tok`.Post.ID: JSON.Coded {}

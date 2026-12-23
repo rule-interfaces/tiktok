@@ -20,4 +20,12 @@ extension `Tik Tok`.Post.Privacy {
     public static var creator: Self { Self(rawValue: "SELF_ONLY") }
 }
 
+extension `Tik Tok`.Post.Privacy: LosslessStringConvertible {
+    public init(_ description: String) {
+        self.init(rawValue: description)
+    }
+
+    public var description: String { rawValue }
+}
+
 extension `Tik Tok`.Post.Privacy: JSON.Coded {}

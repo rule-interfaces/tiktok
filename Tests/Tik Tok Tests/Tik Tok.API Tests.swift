@@ -240,3 +240,11 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(try await tiktok.post.publish.creator().privacy == [.followers])
     }
 }
+
+extension `Tik Tok`.API.Test.Unit {
+    @Test
+    func `a post's id and privacy read as their wire words`() {
+        #expect(TikTok.Post.ID("p1").description == "p1")
+        #expect("\(TikTok.Post.Privacy.creator)" == "SELF_ONLY")
+    }
+}
