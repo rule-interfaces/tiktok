@@ -1,8 +1,10 @@
 import Coder_Macros
 public import JSON
 public import JSON_Macros
+import Product_Macro
 
 extension `Tik Tok`.Post {
+    @Memberwise
     @Coded(nulls: .omitted)
     @frozen public struct Creator: JSON.Coded, Hashable {
         @Named("creator_username")
@@ -24,24 +26,6 @@ extension `Tik Tok`.Post {
         public var unstitched: Bool
         @Named("max_video_post_duration_sec")
         public var duration: Cardinal?
-
-        public init(
-            username: String,
-            nickname: String,
-            privacy: [TikTok.Post.Privacy],
-            uncommented: Bool,
-            unduetted: Bool,
-            unstitched: Bool,
-            duration: Cardinal?
-        ) {
-            self.username = username
-            self.nickname = nickname
-            self.privacy = privacy
-            self.uncommented = uncommented
-            self.unduetted = unduetted
-            self.unstitched = unstitched
-            self.duration = duration
-        }
     }
 }
 

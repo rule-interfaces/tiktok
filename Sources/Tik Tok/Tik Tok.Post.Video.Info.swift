@@ -1,8 +1,10 @@
 import Coder_Macros
 public import JSON
 public import JSON_Macros
+import Product_Macro
 
 extension `Tik Tok`.Post.Video {
+    @Memberwise
     @Coded
     @frozen public struct Info: JSON.Coded, Hashable {
         public var title: String
@@ -14,14 +16,6 @@ extension `Tik Tok`.Post.Video {
         public var unduetted: Bool
         @Named("disable_stitch")
         public var unstitched: Bool
-
-        public init(title: String, privacy: TikTok.Post.Privacy, uncommented: Bool, unduetted: Bool, unstitched: Bool) {
-            self.title = title
-            self.privacy = privacy
-            self.uncommented = uncommented
-            self.unduetted = unduetted
-            self.unstitched = unstitched
-        }
     }
 }
 

@@ -1,8 +1,10 @@
 import Coder_Macros
 public import Form
 public import Form_Macros
+import Product_Macro
 
 extension `Tik Tok`.OAuth {
+    @Memberwise
     @Form
     @frozen public struct Consent: Form.Coded, Hashable {
         @Named("client_key")
@@ -13,14 +15,6 @@ extension `Tik Tok`.OAuth {
         @Named("redirect_uri")
         public var redirect: IETF.RFC.`3986`.URI
         public var state: String
-
-        public init(key: String, response: String, scope: String, redirect: IETF.RFC.`3986`.URI, state: String) {
-            self.key = key
-            self.response = response
-            self.scope = scope
-            self.redirect = redirect
-            self.state = state
-        }
     }
 }
 
