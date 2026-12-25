@@ -79,7 +79,12 @@ let package = Package(
         .target(
             name: "Tik Tok Test Support",
             dependencies: [
-                .target(name: "Tik Tok")
+                .target(name: "Tik Tok"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
