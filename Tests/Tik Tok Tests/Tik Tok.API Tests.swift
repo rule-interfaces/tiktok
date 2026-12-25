@@ -247,4 +247,14 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(TikTok.Post.ID("p1").description == "p1")
         #expect("\(TikTok.Post.Privacy.creator)" == "SELF_ONLY")
     }
+
+    @Test(arguments: ["p1", ""])
+    func `a post's id read from text gives the same text back`(text: String) {
+        #expect(TikTok.Post.ID(text).description == text)
+    }
+
+    @Test(arguments: ["SELF_ONLY", "a privacy this package does not name"])
+    func `a post's privacy read from text gives the same text back`(text: String) {
+        #expect(TikTok.Post.Privacy(text).description == text)
+    }
 }
